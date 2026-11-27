@@ -74,7 +74,7 @@ def snake(name):
 
 
 def attribute(service):
-    base = service if service in ("Account", "ProviderStatus", "BillingPortal") else service + "s"
+    base = service if service in ("Account", "ProviderStatus", "BillingPortal") else service + ("es" if service.endswith(("ch", "sh", "s", "x")) else "s")
     return snake(base)
 
 

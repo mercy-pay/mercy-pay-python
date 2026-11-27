@@ -21,7 +21,7 @@ def snake(name):
 
 
 def attribute(service):
-    return snake(service if service in ("Account", "ProviderStatus", "BillingPortal") else service + "s")
+    return snake(service if service in ("Account", "ProviderStatus", "BillingPortal") else service + ("es" if service.endswith(("ch", "sh", "s", "x")) else "s"))
 
 
 @pytest.mark.parametrize("path,verb,operation_id", CASES, ids=[case[2] for case in CASES])

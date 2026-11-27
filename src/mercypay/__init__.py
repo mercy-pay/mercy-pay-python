@@ -22,7 +22,7 @@ from ._errors import (
 from ._object import MercyPayObject
 from ._page import AsyncPage, Page
 from ._resources import (
-    AccountResource, AsyncAccountResource, AsyncBillingPortalResource, AsyncCheckoutSessionsResource, AsyncCustomersResource, AsyncEmbedDomainsResource, AsyncEventsResource, AsyncFeesResource, AsyncInvoicesResource, AsyncPaymentLinksResource, AsyncPaymentsResource, AsyncPayoutsResource, AsyncPlansResource, AsyncProviderStatusResource, AsyncRefundsResource, AsyncRequestLogsResource, AsyncSubscriptionsResource, AsyncTestHelpersResource, AsyncWalletTransfersResource, AsyncWalletsResource, AsyncWebhookEndpointsResource, BillingPortalResource, CheckoutSessionsResource, CustomersResource, EmbedDomainsResource, EventsResource, FeesResource, InvoicesResource, PaymentLinksResource, PaymentsResource, PayoutsResource, PlansResource, ProviderStatusResource, RefundsResource, RequestLogsResource, SubscriptionsResource, TestHelpersResource, WalletTransfersResource, WalletsResource, WebhookEndpointsResource,
+    AccountResource, AsyncAccountResource, AsyncBillingPortalResource, AsyncCheckoutSessionsResource, AsyncCustomersResource, AsyncEmbedDomainsResource, AsyncEventsResource, AsyncFeesResource, AsyncInvoicesResource, AsyncPaymentLinksResource, AsyncPaymentsResource, AsyncPayoutBatchesResource, AsyncPayoutsResource, AsyncPlansResource, AsyncProviderStatusResource, AsyncRefundsResource, AsyncRequestLogsResource, AsyncSubscriptionsResource, AsyncTestHelpersResource, AsyncTopUpsResource, AsyncWalletTransfersResource, AsyncWalletsResource, AsyncWebhookEndpointsResource, BillingPortalResource, CheckoutSessionsResource, CustomersResource, EmbedDomainsResource, EventsResource, FeesResource, InvoicesResource, PaymentLinksResource, PaymentsResource, PayoutBatchesResource, PayoutsResource, PlansResource, ProviderStatusResource, RefundsResource, RequestLogsResource, SubscriptionsResource, TestHelpersResource, TopUpsResource, WalletTransfersResource, WalletsResource, WebhookEndpointsResource,
 )
 from ._version import VERSION
 from .webhooks import construct_event, verify_signature
@@ -74,6 +74,8 @@ class MercyPay:
         self.refunds = RefundsResource(self._transport)
         self.wallets = WalletsResource(self._transport)
         self.wallet_transfers = WalletTransfersResource(self._transport)
+        self.top_ups = TopUpsResource(self._transport)
+        self.payout_batches = PayoutBatchesResource(self._transport)
         self.payouts = PayoutsResource(self._transport)
         self.payment_links = PaymentLinksResource(self._transport)
         self.plans = PlansResource(self._transport)
@@ -111,6 +113,8 @@ class AsyncMercyPay:
         self.refunds = AsyncRefundsResource(self._transport)
         self.wallets = AsyncWalletsResource(self._transport)
         self.wallet_transfers = AsyncWalletTransfersResource(self._transport)
+        self.top_ups = AsyncTopUpsResource(self._transport)
+        self.payout_batches = AsyncPayoutBatchesResource(self._transport)
         self.payouts = AsyncPayoutsResource(self._transport)
         self.payment_links = AsyncPaymentLinksResource(self._transport)
         self.plans = AsyncPlansResource(self._transport)

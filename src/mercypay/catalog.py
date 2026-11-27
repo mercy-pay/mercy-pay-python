@@ -123,6 +123,8 @@ EVENT_TYPES: List[str] = [
     "refund.succeeded",
     "refund.failed",
     "refund.canceled",
+    "payout.created",
+    "payout.processing",
     "payout.paid",
     "payout.failed",
     "payout.canceled",
