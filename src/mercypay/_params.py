@@ -10,11 +10,11 @@ from typing_extensions import Required, TypedDict
 
 GetAccountParams = TypedDict("GetAccountParams", {}, total=False)
 
-CreateFeeQuoteParams = TypedDict("CreateFeeQuoteParams", {"amount": Required[int], "currency": Required[str], "payment_method": Required[Literal["mobile_money", "card"]], "country": str, "provider": str}, total=False)
+CreateFeeQuoteParams = TypedDict("CreateFeeQuoteParams", {"amount": Required[int], "currency": Required[str], "payment_method": Required[Literal["mobile_money", "card", "mercy_wallet"]], "country": str, "provider": str}, total=False)
 
 GetProviderStatusParams = TypedDict("GetProviderStatusParams", {}, total=False)
 
-CreateCheckoutSessionParams = TypedDict("CreateCheckoutSessionParams", {"amount": Required[int], "currency": Required[str], "description": str, "payer_name": str, "payer_email": str, "payer_phone": str, "success_url": str, "cancel_url": str, "payment_method_types": List[Literal["mobile_money", "card"]], "preferred_payment_method": Literal["mobile_money", "card"], "allowed_countries": List[str], "ui_mode": Literal["hosted", "embedded"], "metadata": Dict[str, Any]}, total=False)
+CreateCheckoutSessionParams = TypedDict("CreateCheckoutSessionParams", {"amount": Required[int], "currency": Required[str], "description": str, "payer_name": str, "payer_email": str, "payer_phone": str, "success_url": str, "cancel_url": str, "payment_method_types": List[Literal["mobile_money", "card", "mercy_wallet"]], "preferred_payment_method": Literal["mobile_money", "card", "mercy_wallet"], "allowed_countries": List[str], "ui_mode": Literal["hosted", "embedded"], "metadata": Dict[str, Any]}, total=False)
 
 ListCheckoutSessionsParams = TypedDict("ListCheckoutSessionsParams", {"status": Literal["created", "pending_payment", "completed", "expired", "cancelled"], "from": str, "to": str, "limit": int, "starting_after": str, "ending_before": str, "created": Dict[str, str]}, total=False)
 
@@ -22,7 +22,7 @@ GetCheckoutSessionParams = TypedDict("GetCheckoutSessionParams", {}, total=False
 
 ExpireCheckoutSessionParams = TypedDict("ExpireCheckoutSessionParams", {}, total=False)
 
-CreatePaymentParams = TypedDict("CreatePaymentParams", {"amount": Required[int], "currency": Required[str], "payment_method": Literal["mobile_money", "card"], "country": str, "provider": str, "phone": str, "payer_name": str, "payer_email": str, "description": str, "metadata": Dict[str, Any]}, total=False)
+CreatePaymentParams = TypedDict("CreatePaymentParams", {"amount": Required[int], "currency": Required[str], "payment_method": Literal["mobile_money", "card", "mercy_wallet"], "country": str, "provider": str, "phone": str, "payer_name": str, "payer_email": str, "description": str, "metadata": Dict[str, Any]}, total=False)
 
 ListPaymentsParams = TypedDict("ListPaymentsParams", {"status": Literal["pending", "processing", "succeeded", "failed", "canceled", "expired", "refunded", "disputed"], "from": str, "to": str, "limit": int, "starting_after": str, "ending_before": str, "expand": List[str], "created": Dict[str, str]}, total=False)
 

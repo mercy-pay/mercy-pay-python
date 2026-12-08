@@ -2,6 +2,8 @@
 
 ## Non publié
 
+- Nouveau moyen de paiement `"mercy_wallet"` : sur `client.payments.create()`, les devis de frais et les sessions de paiement (`payment_method_types`, `preferred_payment_method`). Le client valide dans son application Mercy Wallet, sans frais pour lui.
+- `next_action.type` peut valoir `wallet_approval`, avec `approval_url` (à ouvrir sur le téléphone ou à montrer en QR code) et `expires_at` (15 minutes).
 - Nouveau : `client.top_ups` (recharger le solde d'un partenaire de transfert) et `client.payout_batches` (jusqu'à 100 retraits en un appel).
 - Nouveau : `client_reference`, `sender`, `recipient` et `purpose` sur les retraits, `to_provider` sur les virements entre soldes.
 - Nouveau : `payment_links.duplicate()` et `payment_links.unarchive()` sur les liens de paiement.
