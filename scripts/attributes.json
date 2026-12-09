@@ -36,6 +36,14 @@
   "PayoutsResource"
  ],
  [
+  "top_ups",
+  "TopUpsResource"
+ ],
+ [
+  "payout_batches",
+  "PayoutBatchesResource"
+ ],
+ [
   "payment_links",
   "PaymentLinksResource"
  ],

@@ -189,6 +189,44 @@ class PayoutsResource:
         return Page(body, lambda next_params: self._list(path, next_params), dict(params))
 
 
+class TopUpsResource:
+    def __init__(self, transport: "SyncTransport") -> None:
+        self._transport = transport
+
+    def create(self, *, idempotency_key: Optional[str] = None, **params: Unpack[_params.CreateTopUpParams]) -> MercyPayObject:
+        """Recharger le solde. POST /api/v1/top_ups"""
+        body = self._transport.request("POST", "top_ups", params, idempotency_key)
+        return MercyPayObject(body.get("data", body) if isinstance(body.get("data", body), dict) else {})
+
+    def list(self, **params: Unpack[_params.ListTopUpsParams]) -> Page:
+        """Lister les rechargements. GET /api/v1/top_ups"""
+        return self._list("top_ups", params)
+
+    def retrieve(self, id: str, **params: Unpack[_params.GetTopUpParams]) -> MercyPayObject:
+        """Lire un rechargement. GET /api/v1/top_ups/{id}"""
+        body = self._transport.request("GET", f"top_ups/{encode_id(id)}", params, None)
+        return MercyPayObject(body.get("data", body) if isinstance(body.get("data", body), dict) else {})
+
+    def _list(self, path: str, params: Any) -> Page:
+        body = self._transport.request("GET", path, params)
+        return Page(body, lambda next_params: self._list(path, next_params), dict(params))
+
+
+class PayoutBatchesResource:
+    def __init__(self, transport: "SyncTransport") -> None:
+        self._transport = transport
+
+    def create(self, *, idempotency_key: Optional[str] = None, **params: Unpack[_params.CreatePayoutBatchParams]) -> MercyPayObject:
+        """Demander des retraits en lot. POST /api/v1/payout_batches"""
+        body = self._transport.request("POST", "payout_batches", params, idempotency_key)
+        return MercyPayObject(body.get("data", body) if isinstance(body.get("data", body), dict) else {})
+
+    def retrieve(self, id: str, **params: Unpack[_params.GetPayoutBatchParams]) -> MercyPayObject:
+        """Lire un lot de retraits. GET /api/v1/payout_batches/{id}"""
+        body = self._transport.request("GET", f"payout_batches/{encode_id(id)}", params, None)
+        return MercyPayObject(body.get("data", body) if isinstance(body.get("data", body), dict) else {})
+
+
 class PaymentLinksResource:
     def __init__(self, transport: "SyncTransport") -> None:
         self._transport = transport
@@ -225,6 +263,16 @@ class PaymentLinksResource:
     def payments(self, id: str, **params: Unpack[_params.ListPaymentLinkPaymentsParams]) -> Page:
         """Paiements d'un lien. GET /api/v1/payment_links/{id}/payments"""
         return self._list(f"payment_links/{encode_id(id)}/payments", params)
+
+    def unarchive(self, id: str, *, idempotency_key: Optional[str] = None, **params: Unpack[_params.UnarchivePaymentLinkParams]) -> MercyPayObject:
+        """Désarchiver un lien. POST /api/v1/payment_links/{id}/unarchive"""
+        body = self._transport.request("POST", f"payment_links/{encode_id(id)}/unarchive", params, idempotency_key)
+        return MercyPayObject(body.get("data", body) if isinstance(body.get("data", body), dict) else {})
+
+    def duplicate(self, id: str, *, idempotency_key: Optional[str] = None, **params: Unpack[_params.DuplicatePaymentLinkParams]) -> MercyPayObject:
+        """Dupliquer un lien. POST /api/v1/payment_links/{id}/duplicate"""
+        body = self._transport.request("POST", f"payment_links/{encode_id(id)}/duplicate", params, idempotency_key)
+        return MercyPayObject(body.get("data", body) if isinstance(body.get("data", body), dict) else {})
 
     def _list(self, path: str, params: Any) -> Page:
         body = self._transport.request("GET", path, params)
@@ -758,6 +806,48 @@ class AsyncPayoutsResource:
         return AsyncPage(body, fetch, dict(params))
 
 
+class AsyncTopUpsResource:
+    def __init__(self, transport: "AsyncTransport") -> None:
+        self._transport = transport
+
+    async def create(self, *, idempotency_key: Optional[str] = None, **params: Unpack[_params.CreateTopUpParams]) -> MercyPayObject:
+        """Recharger le solde. POST /api/v1/top_ups"""
+        body = await self._transport.request("POST", "top_ups", params, idempotency_key)
+        return MercyPayObject(body.get("data", body) if isinstance(body.get("data", body), dict) else {})
+
+    async def list(self, **params: Unpack[_params.ListTopUpsParams]) -> AsyncPage:
+        """Lister les rechargements. GET /api/v1/top_ups"""
+        return await self._list("top_ups", params)
+
+    async def retrieve(self, id: str, **params: Unpack[_params.GetTopUpParams]) -> MercyPayObject:
+        """Lire un rechargement. GET /api/v1/top_ups/{id}"""
+        body = await self._transport.request("GET", f"top_ups/{encode_id(id)}", params, None)
+        return MercyPayObject(body.get("data", body) if isinstance(body.get("data", body), dict) else {})
+
+    async def _list(self, path: str, params: Any) -> AsyncPage:
+        body = await self._transport.request("GET", path, params)
+
+        async def fetch(next_params: Any) -> AsyncPage:
+            return await self._list(path, next_params)
+
+        return AsyncPage(body, fetch, dict(params))
+
+
+class AsyncPayoutBatchesResource:
+    def __init__(self, transport: "AsyncTransport") -> None:
+        self._transport = transport
+
+    async def create(self, *, idempotency_key: Optional[str] = None, **params: Unpack[_params.CreatePayoutBatchParams]) -> MercyPayObject:
+        """Demander des retraits en lot. POST /api/v1/payout_batches"""
+        body = await self._transport.request("POST", "payout_batches", params, idempotency_key)
+        return MercyPayObject(body.get("data", body) if isinstance(body.get("data", body), dict) else {})
+
+    async def retrieve(self, id: str, **params: Unpack[_params.GetPayoutBatchParams]) -> MercyPayObject:
+        """Lire un lot de retraits. GET /api/v1/payout_batches/{id}"""
+        body = await self._transport.request("GET", f"payout_batches/{encode_id(id)}", params, None)
+        return MercyPayObject(body.get("data", body) if isinstance(body.get("data", body), dict) else {})
+
+
 class AsyncPaymentLinksResource:
     def __init__(self, transport: "AsyncTransport") -> None:
         self._transport = transport
@@ -794,6 +884,16 @@ class AsyncPaymentLinksResource:
     async def payments(self, id: str, **params: Unpack[_params.ListPaymentLinkPaymentsParams]) -> AsyncPage:
         """Paiements d'un lien. GET /api/v1/payment_links/{id}/payments"""
         return await self._list(f"payment_links/{encode_id(id)}/payments", params)
+
+    async def unarchive(self, id: str, *, idempotency_key: Optional[str] = None, **params: Unpack[_params.UnarchivePaymentLinkParams]) -> MercyPayObject:
+        """Désarchiver un lien. POST /api/v1/payment_links/{id}/unarchive"""
+        body = await self._transport.request("POST", f"payment_links/{encode_id(id)}/unarchive", params, idempotency_key)
+        return MercyPayObject(body.get("data", body) if isinstance(body.get("data", body), dict) else {})
+
+    async def duplicate(self, id: str, *, idempotency_key: Optional[str] = None, **params: Unpack[_params.DuplicatePaymentLinkParams]) -> MercyPayObject:
+        """Dupliquer un lien. POST /api/v1/payment_links/{id}/duplicate"""
+        body = await self._transport.request("POST", f"payment_links/{encode_id(id)}/duplicate", params, idempotency_key)
+        return MercyPayObject(body.get("data", body) if isinstance(body.get("data", body), dict) else {})
 
     async def _list(self, path: str, params: Any) -> AsyncPage:
         body = await self._transport.request("GET", path, params)

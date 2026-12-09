@@ -10,11 +10,11 @@ from typing_extensions import Required, TypedDict
 
 GetAccountParams = TypedDict("GetAccountParams", {}, total=False)
 
-CreateFeeQuoteParams = TypedDict("CreateFeeQuoteParams", {"amount": Required[int], "currency": Required[str], "payment_method": Required[Literal["mobile_money", "card"]], "country": str}, total=False)
+CreateFeeQuoteParams = TypedDict("CreateFeeQuoteParams", {"amount": Required[int], "currency": Required[str], "payment_method": Required[Literal["mobile_money", "card", "mercy_wallet"]], "country": str, "provider": str}, total=False)
 
 GetProviderStatusParams = TypedDict("GetProviderStatusParams", {}, total=False)
 
-CreateCheckoutSessionParams = TypedDict("CreateCheckoutSessionParams", {"amount": Required[int], "currency": Required[str], "description": str, "payer_name": str, "payer_email": str, "payer_phone": str, "success_url": str, "cancel_url": str, "payment_method_types": List[Literal["mobile_money", "card"]], "allowed_countries": List[str], "ui_mode": Literal["hosted", "embedded"], "metadata": Dict[str, Any]}, total=False)
+CreateCheckoutSessionParams = TypedDict("CreateCheckoutSessionParams", {"amount": Required[int], "currency": Required[str], "description": str, "payer_name": str, "payer_email": str, "payer_phone": str, "success_url": str, "cancel_url": str, "payment_method_types": List[Literal["mobile_money", "card", "mercy_wallet"]], "preferred_payment_method": Literal["mobile_money", "card", "mercy_wallet"], "allowed_countries": List[str], "ui_mode": Literal["hosted", "embedded"], "metadata": Dict[str, Any]}, total=False)
 
 ListCheckoutSessionsParams = TypedDict("ListCheckoutSessionsParams", {"status": Literal["created", "pending_payment", "completed", "expired", "cancelled"], "from": str, "to": str, "limit": int, "starting_after": str, "ending_before": str, "created": Dict[str, str]}, total=False)
 
@@ -22,7 +22,7 @@ GetCheckoutSessionParams = TypedDict("GetCheckoutSessionParams", {}, total=False
 
 ExpireCheckoutSessionParams = TypedDict("ExpireCheckoutSessionParams", {}, total=False)
 
-CreatePaymentParams = TypedDict("CreatePaymentParams", {"amount": Required[int], "currency": Required[str], "payment_method": Literal["mobile_money", "card"], "country": str, "provider": str, "phone": str, "payer_name": str, "payer_email": str, "description": str, "metadata": Dict[str, Any]}, total=False)
+CreatePaymentParams = TypedDict("CreatePaymentParams", {"amount": Required[int], "currency": Required[str], "payment_method": Literal["mobile_money", "card", "mercy_wallet"], "country": str, "provider": str, "phone": str, "payer_name": str, "payer_email": str, "description": str, "metadata": Dict[str, Any]}, total=False)
 
 ListPaymentsParams = TypedDict("ListPaymentsParams", {"status": Literal["pending", "processing", "succeeded", "failed", "canceled", "expired", "refunded", "disputed"], "from": str, "to": str, "limit": int, "starting_after": str, "ending_before": str, "expand": List[str], "created": Dict[str, str]}, total=False)
 
@@ -40,27 +40,41 @@ ListWalletsParams = TypedDict("ListWalletsParams", {"limit": int, "starting_afte
 
 ListWalletTransfersParams = TypedDict("ListWalletTransfersParams", {"limit": int, "starting_after": str, "ending_before": str, "created": Dict[str, str]}, total=False)
 
-CreateWalletTransferParams = TypedDict("CreateWalletTransferParams", {"from_wallet": Required[str], "to_wallet": Required[str], "amount": Required[int]}, total=False)
+CreateWalletTransferParams = TypedDict("CreateWalletTransferParams", {"from_wallet": Required[str], "to_wallet": str, "to_provider": str, "amount": Required[int]}, total=False)
 
-CreatePayoutParams = TypedDict("CreatePayoutParams", {"amount": Required[int], "currency": Required[str], "destination_id": str, "destination": Dict[str, Any], "metadata": Dict[str, Any]}, total=False)
+CreatePayoutParams = TypedDict("CreatePayoutParams", {"amount": Required[int], "currency": Required[str], "destination_id": str, "destination": Dict[str, Any], "metadata": Dict[str, Any], "client_reference": str, "sender": Dict[str, Any], "recipient": Dict[str, Any], "purpose": str}, total=False)
 
 ListPayoutsParams = TypedDict("ListPayoutsParams", {"status": Literal["requested", "approved", "processing", "paid", "failed", "rejected", "canceled"], "currency": str, "from": str, "to": str, "limit": int, "starting_after": str, "ending_before": str, "created": Dict[str, str]}, total=False)
 
 GetPayoutParams = TypedDict("GetPayoutParams", {}, total=False)
 
-CreatePaymentLinkParams = TypedDict("CreatePaymentLinkParams", {"title": Required[str], "description": str, "pricing_mode": Literal["fixed", "flexible", "options", "cart"], "amount": int, "minimum_amount": int, "price_options": List[Dict[str, Any]], "items": List[Dict[str, Any]], "custom_fields_schema": List[Dict[str, Any]], "collect_phone": bool, "collect_address": bool, "after_payment_message": str, "max_uses": int, "expires_at": str, "success_url": str, "cancel_url": str, "active": bool, "metadata": Optional[Dict[str, Any]], "type": Literal["one_time", "recurring"], "currency": str, "plan": str}, total=False)
+CreateTopUpParams = TypedDict("CreateTopUpParams", {"country": Required[str], "provider": Required[str], "amount": Required[int], "return_url": str}, total=False)
+
+ListTopUpsParams = TypedDict("ListTopUpsParams", {"limit": int, "starting_after": str, "ending_before": str, "created": Dict[str, str]}, total=False)
+
+GetTopUpParams = TypedDict("GetTopUpParams", {}, total=False)
+
+CreatePayoutBatchParams = TypedDict("CreatePayoutBatchParams", {"payouts": Required[List[Dict[str, Any]]]}, total=False)
+
+GetPayoutBatchParams = TypedDict("GetPayoutBatchParams", {}, total=False)
+
+CreatePaymentLinkParams = TypedDict("CreatePaymentLinkParams", {"title": Required[str], "slug": str, "description": str, "pricing_mode": Literal["fixed", "flexible", "options", "cart"], "amount": int, "minimum_amount": int, "price_options": List[Dict[str, Any]], "items": List[Dict[str, Any]], "custom_fields_schema": List[Dict[str, Any]], "collect_phone": bool, "collect_address": bool, "after_payment_message": str, "max_uses": int, "expires_at": str, "success_url": str, "cancel_url": str, "active": bool, "metadata": Optional[Dict[str, Any]], "type": Literal["one_time", "recurring"], "currency": str, "plan": str}, total=False)
 
 ListPaymentLinksParams = TypedDict("ListPaymentLinksParams", {"active": bool, "type": Literal["one_time", "recurring"], "archived": bool, "limit": int, "starting_after": str, "ending_before": str, "created": Dict[str, str]}, total=False)
 
 GetPaymentLinkParams = TypedDict("GetPaymentLinkParams", {}, total=False)
 
-UpdatePaymentLinkParams = TypedDict("UpdatePaymentLinkParams", {"title": str, "description": str, "pricing_mode": Literal["fixed", "flexible", "options", "cart"], "amount": int, "minimum_amount": int, "price_options": List[Dict[str, Any]], "items": List[Dict[str, Any]], "custom_fields_schema": List[Dict[str, Any]], "collect_phone": bool, "collect_address": bool, "after_payment_message": str, "max_uses": int, "expires_at": str, "success_url": str, "cancel_url": str, "active": bool, "metadata": Optional[Dict[str, Any]]}, total=False)
+UpdatePaymentLinkParams = TypedDict("UpdatePaymentLinkParams", {"title": str, "slug": str, "description": str, "pricing_mode": Literal["fixed", "flexible", "options", "cart"], "amount": int, "minimum_amount": int, "price_options": List[Dict[str, Any]], "items": List[Dict[str, Any]], "custom_fields_schema": List[Dict[str, Any]], "collect_phone": bool, "collect_address": bool, "after_payment_message": str, "max_uses": int, "expires_at": str, "success_url": str, "cancel_url": str, "active": bool, "metadata": Optional[Dict[str, Any]]}, total=False)
 
 DeletePaymentLinkParams = TypedDict("DeletePaymentLinkParams", {}, total=False)
 
 ArchivePaymentLinkParams = TypedDict("ArchivePaymentLinkParams", {}, total=False)
 
 ListPaymentLinkPaymentsParams = TypedDict("ListPaymentLinkPaymentsParams", {"status": str, "limit": int, "starting_after": str, "ending_before": str, "created": Dict[str, str]}, total=False)
+
+UnarchivePaymentLinkParams = TypedDict("UnarchivePaymentLinkParams", {}, total=False)
+
+DuplicatePaymentLinkParams = TypedDict("DuplicatePaymentLinkParams", {}, total=False)
 
 CreatePlanParams = TypedDict("CreatePlanParams", {"name": Required[str], "amount": Required[int], "currency": Required[str], "interval": Required[Literal["daily", "weekly", "monthly", "yearly"]], "interval_count": int, "trial_period_days": int, "description": str, "portal_switchable": bool, "metadata": Optional[Dict[str, Any]]}, total=False)
 
@@ -146,7 +160,7 @@ TestWebhookEndpointParams = TypedDict("TestWebhookEndpointParams", {}, total=Fal
 
 ListRequestLogsParams = TypedDict("ListRequestLogsParams", {"status": Literal["success", "error"], "method": Literal["GET", "POST", "PATCH", "PUT", "DELETE"], "path": str, "limit": int, "starting_after": str, "ending_before": str}, total=False)
 
-CreateTestEventParams = TypedDict("CreateTestEventParams", {"type": Required[Literal["payment.succeeded", "payment.failed", "payment.refunded", "payment.disputed", "payment.dispute_closed", "refund.succeeded", "refund.failed", "refund.canceled", "payout.paid", "payout.failed", "payout.canceled", "subscription.created", "subscription.updated", "subscription.past_due", "subscription.unpaid", "subscription.paused", "subscription.resumed", "subscription.canceled", "invoice.created", "invoice.upcoming", "invoice.paid", "invoice.canceled", "invoice.payment_failed", "checkout_session.completed", "provider_status.changed", "account.updated"]]}, total=False)
+CreateTestEventParams = TypedDict("CreateTestEventParams", {"type": Required[Literal["payment.succeeded", "payment.failed", "payment.refunded", "payment.disputed", "payment.dispute_closed", "refund.succeeded", "refund.failed", "refund.canceled", "payout.created", "payout.processing", "payout.paid", "payout.failed", "payout.canceled", "subscription.created", "subscription.updated", "subscription.past_due", "subscription.unpaid", "subscription.paused", "subscription.resumed", "subscription.canceled", "invoice.created", "invoice.upcoming", "invoice.paid", "invoice.canceled", "invoice.payment_failed", "checkout_session.completed", "provider_status.changed", "account.updated"]]}, total=False)
 
 CreateEmbedDomainParams = TypedDict("CreateEmbedDomainParams", {"hostname": Required[str]}, total=False)
 
